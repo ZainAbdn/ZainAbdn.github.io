@@ -71,12 +71,12 @@
           </ul>
         </div>
 
-        <div class="hero-visual" aria-hidden="true" data-fade>
+        <div class="hero-visual" data-fade data-demo role="group" aria-label="Illustrative AI agent demo">
           <div class="hv-layer hv-back" data-parallax="0.12">
             <div class="hv-card hv-eval">
               <p class="hv-k">Model evaluation</p>
               <div class="hv-bars"><i style="--h:46%"></i><i style="--h:58%"></i><i style="--h:63%"></i><i style="--h:71%"></i><i style="--h:78%"></i><i style="--h:86%"></i><i style="--h:91%"></i></div>
-              <p class="hv-foot"><span>Precision</span><b>0.91</b></p>
+              <p class="hv-foot"><span class="hv-metric">Flag precision</span><b class="hv-score">0.91</b></p>
             </div>
           </div>
           <div class="hv-layer hv-main" data-parallax="0.04">
@@ -92,13 +92,20 @@
                 <li class="wait"><span>Approve</span><em>Human sign-off required</em></li>
                 <li><span>Act</span><em>Revoke + write audit log</em></li>
               </ol>
-              <p class="hv-note">Illustrative workflow</p>
+              <div class="hv-bottom">
+                <div class="hv-tabs" role="tablist" aria-label="Demo scenarios">
+                  <button type="button" role="tab" aria-selected="true">Access review</button>
+                  <button type="button" role="tab" aria-selected="false" tabindex="-1">Invoice triage</button>
+                  <button type="button" role="tab" aria-selected="false" tabindex="-1">Policy Q&amp;A</button>
+                </div>
+                <p class="hv-note">Illustrative</p>
+              </div>
             </div>
           </div>
           <div class="hv-layer hv-front" data-parallax="-0.1">
             <div class="hv-chip">
               <svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-              <span><b>Inside the guardrails</b>Least privilege · PII redaction · audit trail</span>
+              <span><b>Inside the guardrails</b><span class="hv-guard">Least privilege · PII redaction · audit trail</span></span>
             </div>
           </div>
           <span class="hv-ring" data-parallax="0.2"></span>

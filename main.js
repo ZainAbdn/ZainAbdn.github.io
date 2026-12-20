@@ -396,3 +396,94 @@ $('#year').textContent = new Date().getFullYear();
   pinMQ.addEventListener('change', req);
   update();
 })();
+
+/* ---------- hero: live agent demo (illustrative scenarios) ---------- */
+(function agentDemo() {
+  const root = $('[data-demo]');
+  if (!root) return;
+  const S = [
+    { title: 'access review', metric: 'Flag precision', score: '0.91', bars: [46, 58, 63, 71, 78, 86, 91],
+      guard: 'Least privilege · PII redaction · audit trail',
+      steps: [['Plan', 'Scope: dormant privileged accounts'], ['Retrieve', 'Identity provider · 1,204 accounts'], ['Reason', '37 flagged, with evidence'], ['Approve', 'Security lead sign-off'], ['Act', 'Revoke + write audit log']] },
+    { title: 'invoice triage', metric: 'Extraction accuracy', score: '0.96', bars: [52, 61, 70, 77, 84, 92, 96],
+      guard: 'Read-only mailbox · amount limits · audit trail',
+      steps: [['Plan', 'Classify inbound supplier invoices'], ['Retrieve', 'Shared mailbox · 312 PDFs'], ['Reason', 'Matched to POs · 9 exceptions'], ['Approve', 'Finance reviews exceptions'], ['Act', 'Post to ERP + notify owners']] },
+    { title: 'policy Q&A', metric: 'Grounded answers', score: '0.94', bars: [40, 55, 66, 74, 83, 89, 94],
+      guard: 'Cited sources only · PII redaction · audit trail',
+      steps: [['Plan', 'Question: remote access rules?'], ['Retrieve', 'Policy library · 4 sources cited'], ['Reason', 'Draft answer, PII redacted'], ['Approve', 'Reviewer checks citations'], ['Act', 'Reply in Teams + log']] },
+  ];
+  const title = $('.hv-title', root), live = $('.hv-live', root), list = $('.hv-steps', root);
+  const metric = $('.hv-metric', root), score = $('.hv-score', root), guard = $('.hv-guard', root);
+  const bars = $$('.hv-bars i', root), tabs = $$('.hv-tabs button', root);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let token = 0, visible = true;
+
+  const swap = (node, txt) => {
+    if (node.textContent === txt) return;
+    node.classList.add('hv-swap');
+    setTimeout(() => { node.textContent = txt; node.classList.remove('hv-swap'); }, 300);
+  };
+  function select(i) {
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; t.style.setProperty('--prog', 0); });
+  }
+  function setLive(cls, txt) { live.className = 'hv-live' + (cls ? ' ' + cls : ''); live.textContent = txt; }
+  function render(i, complete) {
+    const s = S[i];
+    swap(title, 'Agent run · ' + s.title); swap(metric, s.metric); swap(score, s.score); swap(guard, s.guard);
+    bars.forEach((b, k) => b.style.setProperty('--h', s.bars[k] + '%'));
+    list.textContent = '';
+    s.steps.forEach(([k, d]) => {
+      const li = el('li', complete ? 'done' : 'pending');
+      li.append(el('span', null, k), el('em', null, complete ? d : ''));
+      li.dataset.text = d;
+      list.append(li);
+    });
+    if (complete) setLive('done', 'Completed');
+  }
+
+  if (REDUCE_MOTION) {
+    tabs.forEach((t, i) => t.addEventListener('click', () => { select(i); render(i, true); }));
+    return;
+  }
+
+  const waitVisible = async () => { while (!visible || document.hidden) await sleep(250); };
+  async function type(em, text, my) {
+    for (let c = 1; c <= text.length; c++) { if (my !== token) return; em.textContent = text.slice(0, c); await sleep(22); }
+  }
+  async function run(i) {
+    const my = ++token;
+    select(i); render(i, false); setLive('', 'Running');
+    const items = $$('li', list), tab = tabs[i];
+    const prog = n => tab.style.setProperty('--prog', (n / items.length).toFixed(3));
+    await sleep(500);
+    for (let n = 0; n < items.length; n++) {
+      await waitVisible(); if (my !== token) return;
+      const li = items[n], em = $('em', li);
+      if (li.firstChild.textContent === 'Approve') {
+        li.className = 'wait'; em.textContent = li.dataset.text; setLive('wait', 'Needs approval');
+        const btn = el('span', 'hv-approve', 'Approve'); em.append(btn);
+        await sleep(1700); if (my !== token) return;
+        btn.classList.add('pressed'); btn.textContent = 'Approved';
+        await sleep(600); if (my !== token) return;
+        setLive('', 'Running');
+      } else {
+        li.className = 'run';
+        await type(em, li.dataset.text, my); if (my !== token) return;
+        await sleep(260); if (my !== token) return;
+      }
+      li.className = 'done'; prog(n + 1);
+    }
+    setLive('done', 'Completed');
+    await sleep(2600); await waitVisible();
+    if (my === token) run((i + 1) % S.length);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => run(i));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; tabs[n].focus(); run(n); }
+    });
+  });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
+  run(0);
+})();
