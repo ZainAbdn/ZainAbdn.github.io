@@ -131,102 +131,7 @@ function fieldShader(canvas, host, seed) {
 fieldShader($('#hero-shader'), $('.hero'), 3.0);
 fieldShader($('#approach-shader'), $('.approach'), 4.4);
 fieldShader($('#contact-shader'), $('.contact'), 11.0);
-
-/* ---------- portrait: gentle drift + soft grade ---------- */
-(function portraitShader() {
-  const fig = $('.portrait'), canvas = $('#portrait-gl'), img = $('#portrait-img');
-  if (!fig || !canvas || !img) return;
-  const noPhoto = () => fig.classList.add('no-photo');
-
-  const ctx = makeProgram(canvas, `precision highp float;
-uniform vec2 uRes;uniform vec2 uImg;uniform float uTime;uniform float uHover;uniform float uHas;uniform vec2 uMouse;
-uniform sampler2D uTex;
-${NOISE}
-void main(){
-  vec2 uv=gl_FragCoord.xy/uRes; uv.y=1.-uv.y;
-  float t=uTime;
-  vec3 col;
-  if(uHas>.5){
-    float ar=uRes.x/uRes.y, ir=uImg.x/uImg.y;
-    vec2 sc=vec2(min(ar/ir,1.),min(ir/ar,1.));
-    vec2 tuv=(uv-.5)*(1.-.02*uHover)+.5;
-    tuv=tuv*sc+(1.-sc)*.5;
-    vec2 d=(vec2(fbm(uv*2.5+t*.05),fbm(uv*2.5+4.-t*.04))-.5)*.006;
-    float md=length(uv-uMouse);
-    d+=(uv-uMouse)*exp(-md*md*18.)*.01*uHover;
-    vec3 c=texture2D(uTex,tuv+d).rgb;
-    float l=dot(c,vec3(.299,.587,.114));
-    vec3 duo=mix(vec3(.04,.10,.18),vec3(.93,.92,.89),smoothstep(.04,.92,l));
-    col=mix(duo,c,.55+.4*uHover);
-  } else {
-    vec2 p=uv-vec2(.5,.45); p.x*=uRes.x/uRes.y;
-    float f=fbm(p*2.2+t*.04);
-    col=mix(vec3(.04,.10,.18),vec3(.12,.23,.37),smoothstep(.8,.0,length(p)+f*.25));
-    col+=vec3(.79,.68,.50)*exp(-length(uv-uMouse)*5.)*.06*uHover;
-  }
-  col*=1.-.35*pow(length(uv-.5)*1.2,2.5);
-  gl_FragColor=vec4(col,1.);
-}`);
-
-  if (!ctx) {
-    canvas.remove();
-    img.addEventListener('error', noPhoto);
-    if (img.complete && !img.naturalWidth) noPhoto();
-    return;
-  }
-  const { gl, u } = ctx;
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.uniform1i(u.uTex, 0);
-  gl.uniform1f(u.uHas, 0);
-  fig.classList.add('gl-on');
-
-  const st = { hover: 0, target: 0, mx: 0.5, my: 0.5, sx: 0.5, sy: 0.5 };
-  if (FINE_POINTER) {
-    fig.addEventListener('pointerenter', () => { st.target = 1; });
-    fig.addEventListener('pointerleave', () => { st.target = 0; });
-    fig.addEventListener('pointermove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      st.mx = (e.clientX - r.left) / r.width; st.my = (e.clientY - r.top) / r.height;
-    });
-  }
-  const draw = (ms) => {
-    st.hover = lerp(st.hover, st.target, 0.05);
-    st.sx = lerp(st.sx, st.mx, 0.1); st.sy = lerp(st.sy, st.my, 0.1);
-    gl.uniform1f(u.uTime, ms / 1000);
-    gl.uniform1f(u.uHover, st.hover);
-    gl.uniform2f(u.uMouse, st.sx, st.sy);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  };
-  const redraw = animate(fig, draw);
-
-  const upload = () => {
-    try {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-      gl.uniform2f(u.uImg, img.naturalWidth, img.naturalHeight);
-      gl.uniform1f(u.uHas, 1);
-    } catch (err) { noPhoto(); }
-    redraw();
-  };
-  if (img.complete && img.naturalWidth) upload();
-  else if (img.complete) noPhoto();
-  img.addEventListener('load', upload);
-  img.addEventListener('error', () => { noPhoto(); redraw(); });
-
-  const resize = () => {
-    const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.max(2, Math.floor(r.width * dpr));
-    canvas.height = Math.max(2, Math.floor(r.height * dpr));
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform2f(u.uRes, canvas.width, canvas.height);
-    redraw();
-  };
-  resize();
-  addEventListener('resize', resize);
-})();
+fieldShader($('#about-shader'), $('.about'), 7.7);
 
 /* ---------- footer year ---------- */
 $('#year').textContent = new Date().getFullYear();
@@ -278,6 +183,31 @@ $('#year').textContent = new Date().getFullYear();
     const head = el('div', 'rep-head');
     head.append(el('span', null, 'Deployment output'), el('span', null, 'Sample data'));
     media.append(head, el('p', 'rep-title', cs.title));
+
+    const rows = cs.statusRows || [];
+    const counts = { ok: 0, warn: 0, bad: 0 };
+    rows.forEach(r => counts[tone(r[2])]++);
+    const total = rows.length || 1;
+    const C = 2 * Math.PI * 30;
+    const cols = { ok: '#5fbf8a', warn: '#d9b46a', bad: '#e07a6a' };
+    let off = 0, arcs = '';
+    ['ok', 'warn', 'bad'].forEach(k => {
+      const len = (counts[k] / total) * C;
+      if (len) arcs += `<circle r="30" cx="42" cy="42" stroke="${cols[k]}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 42 42)"/>`;
+      off += len;
+    });
+    const dash = el('div', 'dash');
+    const top = el('div', 'dash-top');
+    const pct = Math.round((counts.ok / total) * 100);
+    top.innerHTML = `<svg class="donut" viewBox="0 0 84 84" role="img" aria-label="${counts.ok} of ${rows.length} items on track"><circle class="trk" r="30" cx="42" cy="42"/>${arcs}<text x="42" y="44" text-anchor="middle">${pct}%</text><text class="sub" x="42" y="55" text-anchor="middle">ON TRACK</text></svg>`;
+    const legend = el('ul', 'dash-legend');
+    [['ok', 'On track'], ['warn', 'Watch'], ['bad', 'Action needed']].forEach(([k, label]) => {
+      const li = el('li'); const sw = el('i'); sw.style.background = cols[k];
+      li.append(sw, document.createTextNode(label), el('b', null, String(counts[k])));
+      legend.append(li);
+    });
+    top.append(legend);
+    dash.append(top);
     const table = el('table', 'rep-table');
     const thead = el('thead'), hr = el('tr');
     ['Ref', 'Area', 'Status'].forEach(h => { const th = el('th', null, h); th.scope = 'col'; hr.append(th); });
@@ -290,7 +220,8 @@ $('#year').textContent = new Date().getFullYear();
       tbody.append(tr);
     });
     table.append(thead, tbody);
-    media.append(table, el('p', 'rep-foot', 'Illustrative extract from the full sample.'));
+    dash.append(table);
+    media.append(dash, el('p', 'rep-foot', 'Illustrative extract from the full sample.'));
 
     art.append(body, media);
     mount.append(art);
@@ -358,4 +289,51 @@ $('#year').textContent = new Date().getFullYear();
   toggle.addEventListener('click', () => set(!menu.classList.contains('open')));
   $$('a', menu).forEach(a => a.addEventListener('click', () => set(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+})();
+
+/* ---------- parallax: layered, scroll-linked, transform-only ---------- */
+(function parallax() {
+  const els = $$('[data-parallax]');
+  const fades = $$('[data-fadeout]');
+  if (REDUCE_MOTION || (!els.length && !fades.length)) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight;
+    els.forEach(el => {
+      const host = el.parentElement.getBoundingClientRect();
+      if (host.bottom < -200 || host.top > vh + 200) return;
+      const speed = parseFloat(el.dataset.parallax) || 0;
+      const mid = host.top + host.height / 2 - vh / 2;
+      el.style.transform = `translate3d(0, ${(mid * -speed).toFixed(1)}px, 0)`;
+    });
+    fades.forEach(el => {
+      const p = Math.min(Math.max(scrollY / (vh * 0.8), 0), 1);
+      el.style.opacity = (1 - p * 0.85).toFixed(3);
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+})();
+
+/* ---------- logo marquee: drifts, speeds up with scroll velocity ---------- */
+(function marquee() {
+  const m = $('[data-marquee]');
+  if (!m) return;
+  const tracks = $$('.marquee-track', m);
+  if (REDUCE_MOTION) { m.classList.add('static'); return; }
+  let x = 0, last = scrollY, boost = 0, visible = true, raf = 0;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(step); }).observe(m);
+  function step() {
+    raf = 0;
+    const dy = scrollY - last; last = scrollY;
+    boost = boost * 0.9 + Math.min(Math.abs(dy), 60) * 0.06;
+    const w = tracks[0].offsetWidth;
+    x -= 0.45 + boost;
+    if (w && -x >= w) x += w;
+    tracks.forEach(t => { t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; });
+    if (visible) raf = requestAnimationFrame(step);
+  }
 })();
