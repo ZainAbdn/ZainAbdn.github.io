@@ -518,43 +518,6 @@ $('#year').textContent = new Date().getFullYear();
   run(0);
 })();
 
-/* ---------- system diagram: remove a part to see what breaks ---------- */
-(function breakIt() {
-  const fig = $('.system');
-  if (!fig) return;
-  const cap = $('.sys-cap-text', fig);
-  const base = cap.textContent;
-  const MSG = {
-    data: 'No data: models have nothing to learn from, dashboards go blank and automations act on guesses.',
-    automation: 'No automation: insight stays stuck in reports and every action is manual, slow and inconsistent.',
-    cloud: 'No cloud: nothing to run on. No scale, no environments, no infrastructure as code.',
-    delivery: 'No delivery: it ships but nobody adopts it, and the system dies after handover.',
-    wall: 'No security wall: every component and the AI are exposed. Nothing should ship like this.',
-    ai: 'No AI: the system still works, because the essentials are there. It just loses its superpower.',
-  };
-  const parts = $$('[data-part]', fig);
-  let pinned = null;
-  const set = key => {
-    if (key) { fig.dataset.broken = key; cap.textContent = MSG[key]; }
-    else { delete fig.dataset.broken; cap.textContent = base; }
-    parts.forEach(p => p.classList.toggle('is-broken', p.dataset.part === key));
-  };
-  parts.forEach(p => {
-    const key = p.dataset.part;
-    p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pinned) set(key); });
-    p.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) set(null); });
-    p.addEventListener('focus', () => { if (!pinned) set(key); });
-    p.addEventListener('blur', () => { if (!pinned) set(null); });
-    p.addEventListener('click', e => {
-      e.stopPropagation();
-      pinned = pinned === key ? null : key;
-      set(pinned);
-    });
-    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); } if (e.key === 'Escape') { pinned = null; set(null); } });
-  });
-  document.addEventListener('click', () => { if (pinned) { pinned = null; set(null); } });
-})();
-
 /* ---------- night to day: scroll-driven dawn over the About section ---------- */
 (function dawn() {
   const about = $('.about');
