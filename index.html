@@ -54,7 +54,7 @@
 
     <!-- HERO -->
     <section class="hero" id="top">
-      <canvas id="hero-shader" aria-hidden="true"></canvas>
+      <canvas class="grad-canvas" id="hero-shader" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="kicker" data-fade>Forward Deployed Engineer · Security · Data · Automation · London</p>
@@ -110,20 +110,50 @@
       </div>
     </section>
 
-    <!-- APPROACH (FDE loop) -->
-    <section class="section" id="approach">
+    <!-- APPROACH (flow chart) -->
+    <section class="band approach" id="approach">
+      <canvas class="grad-canvas" id="approach-shader" aria-hidden="true"></canvas>
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="label">Approach</p>
+          <p class="label label-light">Approach</p>
           <h2 class="h2">Forward deployed: close to the problem, accountable for the outcome.</h2>
-          <p class="muted">I don't work from a ticket queue. I sit with the people who own the problem, build in their environment, and stay until the system is running and trusted.</p>
+          <p class="band-lead">I don’t work from a ticket queue. I sit with the people who own the problem, build in their environment, and stay until the system is running and trusted.</p>
         </header>
-        <ol class="loop">
-          <li class="loop-step reveal"><span class="loop-no">01</span><h3>Embed &amp; discover</h3><p>Work alongside operators and leadership to map the workflow, the data and the risk, and agree what “done” means in business terms.</p></li>
-          <li class="loop-step reveal"><span class="loop-no">02</span><h3>Prototype fast</h3><p>Turn the first conversation into a working proof within days, using Python, SQL, APIs or Power Platform, so feedback comes from something real.</p></li>
-          <li class="loop-step reveal"><span class="loop-no">03</span><h3>Ship securely</h3><p>Harden it for production: least-privilege access, logging, controlled change and evidence that maps to ISO&nbsp;27001 and NIST&nbsp;RMF.</p></li>
-          <li class="loop-step reveal"><span class="loop-no">04</span><h3>Operate &amp; hand over</h3><p>Measure the impact, train the team, document the run-book, and feed what I learned back into the product and roadmap.</p></li>
-        </ol>
+        <div class="flow">
+          <ol class="flow-steps">
+            <li class="flow-node reveal">
+              <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></span>
+              <p class="flow-stage">Discovery</p>
+              <h3>Embed &amp; discover</h3>
+              <p>Work alongside operators and leadership to map the workflow, the data and the risk, and agree what “done” means in business terms.</p>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"><span class="flow-line"><i></i></span></li>
+            <li class="flow-node reveal">
+              <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></span>
+              <p class="flow-stage">Build</p>
+              <h3>Prototype fast</h3>
+              <p>Turn the first conversation into a working proof within days, using Python, SQL, APIs or Power Platform, so feedback comes from something real.</p>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"><span class="flow-line"><i></i></span></li>
+            <li class="flow-node reveal">
+              <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+              <p class="flow-stage">Production</p>
+              <h3>Ship securely</h3>
+              <p>Harden it for production: least-privilege access, logging, controlled change and evidence that maps to ISO&nbsp;27001 and NIST&nbsp;RMF.</p>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"><span class="flow-line"><i></i></span></li>
+            <li class="flow-node reveal">
+              <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4.5v4h-4"/><path d="M12 8v4l2.5 2"/></svg></span>
+              <p class="flow-stage">Adoption</p>
+              <h3>Operate &amp; hand over</h3>
+              <p>Measure the impact, train the team, document the run-book, and feed what I learned back into the product and roadmap.</p>
+            </li>
+          </ol>
+          <div class="flow-return reveal" aria-hidden="true">
+            <span class="flow-return-path"><i></i></span>
+            <span class="flow-return-label">Feedback loop · what I learn in the field shapes the next iteration</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -196,7 +226,6 @@
             <li class="role reveal"><span class="r-year">2024 – 2025</span><div><h3>M365 Data &amp; Automation Consultant</h3><p>EFI Global</p></div></li>
             <li class="role reveal"><span class="r-year">2023 – 2024</span><div><h3>Data Consultant</h3><p>Clearwater</p></div></li>
             <li class="role reveal"><span class="r-year">2022 – 2023</span><div><h3>Data Scientist</h3><p>Unison Infrastructure</p></div></li>
-            <li class="role reveal"><span class="r-year">2022</span><div><h3>Teaching Assistant</h3><p>LUMS</p></div></li>
           </ol>
           <p class="label sub-label reveal">Education</p>
           <ol class="roles">
@@ -217,7 +246,7 @@
 
     <!-- CONTACT -->
     <section class="contact" id="contact">
-      <canvas id="contact-shader" aria-hidden="true"></canvas>
+      <canvas class="grad-canvas" id="contact-shader" aria-hidden="true"></canvas>
       <div class="wrap contact-inner">
         <div class="reveal">
           <p class="kicker">Contact</p>
@@ -238,7 +267,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> Zain Abedeen</span>
-      <span>Portfolio samples are fictional demonstrations.</span>
+      <span>Forward Deployed Engineer · Security, Data &amp; Automation</span>
     </div>
   </footer>
 

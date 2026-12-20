@@ -67,22 +67,32 @@ float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);
 /* ---------- navy "silk" field: hero + contact ---------- */
 const FIELD_FRAG = `precision highp float;
 uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uSeed;
-${NOISE}
+/* smooth "shader gradient": layered sine domain-warp, no noise speckle */
 void main(){
   vec2 uv=gl_FragCoord.xy/uRes;
-  vec2 p=(gl_FragCoord.xy-.5*uRes)/uRes.y;
-  float t=uTime*.018+uSeed;
-  vec2 q=vec2(fbm(p*1.1+t),fbm(p*1.1+vec2(5.2,1.3)-t));
-  vec2 r=vec2(fbm(p*1.3+2.4*q+vec2(1.7,9.2)+t*1.2+(uMouse-.5)*.25),fbm(p*1.3+2.4*q+vec2(8.3,2.8)-t));
-  float f=fbm(p*1.0+2.2*r);
-  vec3 base=vec3(.039,.102,.184);
-  vec3 deep=vec3(.024,.063,.122);
-  vec3 steel=vec3(.10,.20,.33);
-  vec3 col=mix(deep,base,smoothstep(.2,.7,uv.y*.6+f*.6));
-  col=mix(col,steel,smoothstep(.55,.95,f)*.55);
-  float sheen=pow(abs(sin((f+r.y)*6.+t*3.)),30.);
-  col+=vec3(.79,.68,.50)*sheen*.035;
-  col*=1.-.25*length(uv-vec2(.7,.6));
+  vec2 p=uv; p.x*=uRes.x/uRes.y;
+  float t=uTime*.07+uSeed;
+  p+=(uMouse-.5)*.12;
+  for(int i=1;i<5;i++){
+    float fi=float(i);
+    p.x+=.42/fi*sin(fi*1.9*p.y+t*.9+fi*1.3);
+    p.y+=.36/fi*cos(fi*1.5*p.x-t*.7+fi*.7);
+  }
+  float a=.5+.5*sin(p.x*1.15+t*.6);
+  float b=.5+.5*cos(p.y*1.35-t*.5);
+  float c=.5+.5*sin((p.x+p.y)*.9+t*.4);
+  vec3 deep =vec3(.024,.063,.125);
+  vec3 navy =vec3(.047,.118,.220);
+  vec3 royal=vec3(.110,.235,.470);
+  vec3 teal =vec3(.090,.330,.400);
+  vec3 brass=vec3(.788,.678,.498);
+  vec3 col=mix(deep,navy,a);
+  col=mix(col,royal,smoothstep(.35,1.,b)*.75);
+  col=mix(col,teal,smoothstep(.55,1.,c*a)*.55);
+  col+=brass*smoothstep(.86,1.,a*b*c+.25)*.10;
+  col*=.82+.25*uv.y;
+  col*=1.-.30*pow(length(uv-vec2(.6,.55)),1.6);
+  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
   gl_FragColor=vec4(col,1.);
 }`;
 
@@ -119,6 +129,7 @@ function fieldShader(canvas, host, seed) {
   addEventListener('resize', resize);
 }
 fieldShader($('#hero-shader'), $('.hero'), 3.0);
+fieldShader($('#approach-shader'), $('.approach'), 4.4);
 fieldShader($('#contact-shader'), $('.contact'), 11.0);
 
 /* ---------- portrait: gentle drift + soft grade ---------- */
