@@ -780,3 +780,33 @@ a.cc:hover .cc-go { color: var(--brass-soft); transform: translate(2px, -2px); }
 .awaiting .hv-agent { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6), 0 0 0 1px rgba(201, 173, 127, .55), 0 0 40px -8px rgba(201, 173, 127, .35); }
 @media (prefers-reduced-motion: reduce) { .hv-approve, .hv-approve::after { animation: none; } }
 @media (pointer: coarse) { .hv-approve::after { content: "← tap"; } }
+
+/* ---------- night to day: About warms into dawn as you scroll in ---------- */
+:root { --dawn: .85; }
+.about-dawn { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.about-dawn span { position: absolute; inset: 0; }
+.dawn-sky {
+  background:
+    radial-gradient(90% 60% at 28% 100%, rgba(240, 176, 112, .55), rgba(214, 140, 96, .28) 38%, transparent 70%),
+    linear-gradient(180deg, transparent 0%, rgba(120, 82, 92, .18) 45%, rgba(214, 150, 96, .30) 100%);
+  opacity: var(--dawn);
+}
+.dawn-horizon {
+  top: auto; height: 2px; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 160, .9) 30%, rgba(255, 214, 160, .6) 60%, transparent);
+  box-shadow: 0 0 40px 12px rgba(240, 176, 112, .35);
+  opacity: var(--dawn);
+}
+.about-sun {
+  position: absolute; left: 50%; bottom: 0; z-index: 0; width: 70%; aspect-ratio: 1; margin-left: -35%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 224, 170, .95), rgba(240, 176, 112, .7) 35%, rgba(214, 130, 90, .25) 60%, transparent 72%);
+  filter: blur(4px);
+  opacity: calc(var(--dawn) * .9);
+  transform: translateY(calc((1 - var(--dawn)) * 55%)) scale(calc(.8 + .2 * var(--dawn)));
+}
+.about-halo { opacity: calc(1 - var(--dawn) * .7); }
+.about-ghost { -webkit-text-stroke-color: rgba(201, 173, 127, calc(.14 + .26 * var(--dawn))); }
+.about-photo img { filter: brightness(calc(.86 + .14 * var(--dawn))) saturate(calc(.85 + .15 * var(--dawn))); }
+.about .label-light, .about-role, .about-sub { transition: color .3s; }
+.contact::before { content: ""; position: absolute; inset: 0 0 auto; height: 260px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(120, 86, 70, .55), rgba(90, 70, 72, .2) 45%, transparent); opacity: var(--dawn); }

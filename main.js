@@ -554,3 +554,21 @@ $('#year').textContent = new Date().getFullYear();
   });
   document.addEventListener('click', () => { if (pinned) { pinned = null; set(null); } });
 })();
+
+/* ---------- night to day: scroll-driven dawn over the About section ---------- */
+(function dawn() {
+  const about = $('.about');
+  if (!about || REDUCE_MOTION) return;
+  const rootStyle = document.documentElement.style;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = about.getBoundingClientRect(), vh = innerHeight;
+    const t = Math.min(Math.max((vh - r.top) / (vh * 0.95), 0), 1);
+    const eased = t * t * (3 - 2 * t);
+    rootStyle.setProperty('--dawn', eased.toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
