@@ -46,14 +46,28 @@ function makeProgram(canvas, fragSrc) {
    With reduced motion, draws a single still frame. */
 function animate(target, draw) {
   if (REDUCE_MOTION) { draw(8000); return () => draw(8000); }
-  let visible = true;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(target);
+  let visible = true, frame, last = 0;
+  const start = performance.now();
+  function loop(now) {
+    if (now - last > 32) {
+      draw(now - start);
+      last = now;
+    }
+    frame = requestAnimationFrame(loop);
   }
-  const t0 = performance.now();
-  const loop = (now) => { if (visible && !document.hidden) draw(now - t0); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
-  return () => {};
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (visible && !document.hidden) frame = requestAnimationFrame(loop);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(target);
+  }
+  document.addEventListener('visibilitychange', sync);
+  sync();
+  return () => draw(performance.now() - start);
 }
 
 const NOISE = `
@@ -64,7 +78,7 @@ float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);
   for(int i=0;i<5;i++){v+=a*noise(p);p=m*p;a*=.5;}return v;}
 `;
 
-/* ---------- navy "silk" field: hero + contact ---------- */
+/* ---------- navy "silk" field: hero ---------- */
 const FIELD_FRAG = `precision highp float;
 uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uSeed;
 /* smooth "shader gradient": layered sine domain-warp, no noise speckle */
@@ -117,7 +131,7 @@ function fieldShader(canvas, host, seed) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const resize = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2) * 0.5;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5) * 0.5;
     canvas.width = Math.max(2, Math.floor(host.clientWidth * dpr));
     canvas.height = Math.max(2, Math.floor(host.clientHeight * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -129,9 +143,6 @@ function fieldShader(canvas, host, seed) {
   addEventListener('resize', resize);
 }
 fieldShader($('#hero-shader'), $('.hero'), 3.0);
-fieldShader($('#approach-shader'), $('.approach'), 4.4);
-fieldShader($('#contact-shader'), $('.contact'), 11.0);
-fieldShader($('#about-shader'), $('.about'), 7.7);
 
 /* ---------- footer year ---------- */
 $('#year').textContent = new Date().getFullYear();
@@ -147,106 +158,6 @@ $('#year').textContent = new Date().getFullYear();
       n.style.opacity = 1; n.style.transform = 'none';
     });
   }, 60));
-})();
-
-/* ---------- selected work (data in portfolio.js) ---------- */
-(function cases() {
-  const mount = $('#work-list');
-  if (!mount || typeof CASE_STUDIES === 'undefined') return;
-  const tone = (s) => {
-    const v = s.toLowerCase();
-    if (/ready|down|on track/.test(v)) return 'ok';
-    if (/high|critical|fail/.test(v)) return 'bad';
-    return 'warn';
-  };
-  CASE_STUDIES.forEach((cs, i) => {
-    const art = el('article', 'case reveal' + (i % 2 ? ' case-flip' : ''));
-
-    const body = el('div', 'case-body');
-    body.append(el('p', 'case-meta', cs.sampleType.replace(/^Generic sample · /, '')));
-    body.append(el('h3', 'case-title', cs.title));
-    [['The field problem', cs.scenario], ['What I built', cs.approach], ['Why it matters', cs.whatItShows]].forEach(([label, text]) => {
-      const b = el('div', 'case-block');
-      b.append(el('h4', null, label), el('p', null, text));
-      body.append(b);
-    });
-    const tags = el('ul', 'case-tags');
-    cs.tags.forEach(t => tags.append(el('li', null, t)));
-    body.append(tags);
-    const link = el('a', 'case-link', cs.ctaLabel || 'Open sample');
-    link.href = cs.sampleUrl;
-    const arrow = el('span', null, '→'); arrow.setAttribute('aria-hidden', 'true');
-    link.append(arrow);
-    body.append(link);
-
-    const media = el('div', 'case-media');
-    const head = el('div', 'rep-head');
-    head.append(el('span', null, 'Deployment output'), el('span', null, 'Sample data'));
-    media.append(head, el('p', 'rep-title', cs.title));
-
-    const rows = cs.statusRows || [];
-    const counts = { ok: 0, warn: 0, bad: 0 };
-    rows.forEach(r => counts[tone(r[2])]++);
-    const total = rows.length || 1;
-    const C = 2 * Math.PI * 30;
-    const cols = { ok: '#5fbf8a', warn: '#d9b46a', bad: '#e07a6a' };
-    let off = 0, arcs = '';
-    ['ok', 'warn', 'bad'].forEach(k => {
-      const len = (counts[k] / total) * C;
-      if (len) arcs += `<circle r="30" cx="42" cy="42" stroke="${cols[k]}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 42 42)"/>`;
-      off += len;
-    });
-    const dash = el('div', 'dash');
-    const top = el('div', 'dash-top');
-    const pct = Math.round((counts.ok / total) * 100);
-    top.innerHTML = `<svg class="donut" viewBox="0 0 84 84" role="img" aria-label="${counts.ok} of ${rows.length} items on track"><circle class="trk" r="30" cx="42" cy="42"/>${arcs}<text x="42" y="44" text-anchor="middle">${pct}%</text><text class="sub" x="42" y="55" text-anchor="middle">ON TRACK</text></svg>`;
-    const legend = el('ul', 'dash-legend');
-    [['ok', 'On track'], ['warn', 'Watch'], ['bad', 'Action needed']].forEach(([k, label]) => {
-      const li = el('li'); const sw = el('i'); sw.style.background = cols[k];
-      li.append(sw, document.createTextNode(label), el('b', null, String(counts[k])));
-      legend.append(li);
-    });
-    top.append(legend);
-    dash.append(top);
-    const table = el('table', 'rep-table');
-    const thead = el('thead'), hr = el('tr');
-    ['Ref', 'Area', 'Status'].forEach(h => { const th = el('th', null, h); th.scope = 'col'; hr.append(th); });
-    thead.append(hr);
-    const tbody = el('tbody');
-    (cs.statusRows || []).forEach(row => {
-      const tr = el('tr');
-      const s = el('td'); s.append(el('span', 'pill ' + tone(row[2]), row[2]));
-      tr.append(el('td', null, row[0]), el('td', null, row[1]), s);
-      tbody.append(tr);
-    });
-    table.append(thead, tbody);
-    dash.append(table);
-    media.append(dash, el('p', 'rep-foot', 'Illustrative extract from the full sample.'));
-
-    art.append(body, media);
-    if (cs.aiPattern) {
-      const trio = el('div', 'trio reveal');
-      const th = el('div', 'trio-head');
-      th.append(el('p', 'trio-label', 'AI deployment pattern'), el('span', 'trio-note', 'How I would extend this with AI · illustrative'));
-      const ol = el('ol', 'trio-steps');
-      const kinds = [['Problem', 'M12 8v5M12 16.5v.01M10.3 3.9L2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'],
-                     ['AI build', 'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z'],
-                     ['Guardrail', 'M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5']];
-      cs.aiPattern.forEach((st, k) => {
-        const li = el('li', 'trio-step trio-' + ['problem', 'build', 'guard'][k]);
-        li.style.setProperty('--i', k);
-        const ic = el('span', 'trio-ico');
-        ic.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${kinds[k][1]}"/></svg>`;
-        const tx = el('div', 'trio-text');
-        tx.append(el('p', 'trio-k', kinds[k][0]), el('h4', null, st.title), el('p', 'trio-d', st.text));
-        li.append(ic, tx);
-        ol.append(li);
-      });
-      trio.append(th, ol);
-      art.append(trio);
-    }
-    mount.append(art);
-  });
 })();
 
 /* ---------- reveal + count-up ---------- */
@@ -307,70 +218,13 @@ $('#year').textContent = new Date().getFullYear();
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
+  menu.addEventListener('focusout', e => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) set(false);
+  });
+  window.addEventListener('resize', () => { if (!toggle.offsetWidth) set(false); });
   toggle.addEventListener('click', () => set(!menu.classList.contains('open')));
   $$('a', menu).forEach(a => a.addEventListener('click', () => set(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-})();
-
-/* ---------- parallax: layered, scroll-linked, transform-only ---------- */
-(function parallax() {
-  const els = $$('[data-parallax]');
-  const fades = $$('[data-fadeout]');
-  if (REDUCE_MOTION || (!els.length && !fades.length)) return;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const vh = innerHeight;
-    els.forEach(el => {
-      const host = el.parentElement.getBoundingClientRect();
-      if (host.bottom < -200 || host.top > vh + 200) return;
-      const speed = parseFloat(el.dataset.parallax) || 0;
-      const mid = host.top + host.height / 2 - vh / 2;
-      el.style.transform = `translate3d(0, ${(mid * -speed).toFixed(1)}px, 0)`;
-    });
-    fades.forEach(el => {
-      const p = Math.min(Math.max(scrollY / (vh * 0.8), 0), 1);
-      el.style.opacity = (1 - p * 0.85).toFixed(3);
-    });
-  };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  update();
-})();
-
-/* ---------- logo marquee: drifts, speeds up with scroll velocity ---------- */
-(function marquee() {
-  const m = $('[data-marquee]');
-  if (!m) return;
-  const tracks = $$('.marquee-track', m);
-  if (REDUCE_MOTION) { m.classList.add('static'); return; }
-  let x = 0, last = scrollY, boost = 0, visible = true, raf = 0;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(step); }).observe(m);
-  function step() {
-    raf = 0;
-    const dy = scrollY - last; last = scrollY;
-    boost = boost * 0.9 + Math.min(Math.abs(dy), 60) * 0.06;
-    const w = tracks[0].offsetWidth;
-    x -= 0.45 + boost;
-    if (w && -x >= w) x += w;
-    tracks.forEach(t => { t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; });
-    if (visible) raf = requestAnimationFrame(step);
-  }
-})();
-
-/* ---------- hero visual: pointer depth (inner cards, so scroll parallax stays on the layer) ---------- */
-(function pointerDepth() {
-  const vis = $('.hero-visual');
-  if (!vis || REDUCE_MOTION || !matchMedia('(pointer: fine)').matches) return;
-  const items = [['.hv-eval', 10], ['.hv-agent', 18], ['.hv-chip', 30]].map(([s, d]) => [$(s, vis), d]).filter(([e]) => e);
-  const hero = $('.hero');
-  hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    items.forEach(([el, d]) => { el.style.transform = `translate3d(${(-x * d).toFixed(1)}px, ${(-y * d).toFixed(1)}px, 0) rotateY(${(x * 4).toFixed(2)}deg) rotateX(${(-y * 4).toFixed(2)}deg)`; });
-  });
-  hero.addEventListener('pointerleave', () => items.forEach(([el]) => { el.style.transform = ''; }));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); toggle.focus(); } });
 })();
 
 /* ---------- hero: live agent demo (illustrative scenarios) ---------- */
@@ -378,100 +232,104 @@ $('#year').textContent = new Date().getFullYear();
   const root = $('[data-demo]');
   if (!root) return;
   const S = [
-    { title: 'access review', metric: 'Flag precision', score: '0.91', bars: [46, 58, 63, 71, 78, 86, 91],
+    { title: 'access review', 
       guard: 'Least privilege · PII redaction · audit trail',
-      steps: [['Plan', 'Scope: dormant privileged accounts'], ['Retrieve', 'Identity provider · 1,204 accounts'], ['Reason', '37 flagged, with evidence'], ['Approve', 'Security lead sign-off'], ['Act', 'Revoke + write audit log']] },
-    { title: 'invoice triage', metric: 'Extraction accuracy', score: '0.96', bars: [52, 61, 70, 77, 84, 92, 96],
+      steps: [['Plan', 'Find dormant privileged accounts'], ['Retrieve', 'Identity provider · 1,204 accounts'], ['Reason', '37 flagged, with evidence'], ['Approve', 'Security lead sign-off'], ['Act', 'Revoke approved access and log it']] },
+    { title: 'invoice triage', 
       guard: 'Read-only mailbox · amount limits · audit trail',
-      steps: [['Plan', 'Classify inbound supplier invoices'], ['Retrieve', 'Shared mailbox · 312 PDFs'], ['Reason', 'Matched to POs · 9 exceptions'], ['Approve', 'Finance reviews exceptions'], ['Act', 'Post to ERP + notify owners']] },
-    { title: 'policy Q&A', metric: 'Grounded answers', score: '0.94', bars: [40, 55, 66, 74, 83, 89, 94],
+      steps: [['Plan', 'Classify inbound supplier invoices'], ['Retrieve', 'Shared mailbox · 312 PDFs'], ['Reason', 'Matched to POs · 9 exceptions'], ['Approve', 'Finance reviews exceptions'], ['Act', 'Post approved invoices to the ERP']] },
+    { title: 'policy Q&A', 
       guard: 'Cited sources only · PII redaction · audit trail',
       steps: [['Plan', 'Question: remote access rules?'], ['Retrieve', 'Policy library · 4 sources cited'], ['Reason', 'Draft answer, PII redacted'], ['Approve', 'Reviewer checks citations'], ['Act', 'Reply in Teams + log']] },
   ];
-  const title = $('.hv-title', root), live = $('.hv-live', root), list = $('.hv-steps', root);
-  const metric = $('.hv-metric', root), score = $('.hv-score', root), guard = $('.hv-guard', root);
-  const bars = $$('.hv-bars i', root), tabs = $$('.hv-tabs button', root);
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  let token = 0, visible = true;
+  const tabs = $$('.hv-tabs button', root);
+  const action = $('#demo-action'), list = $('.hv-steps', root);
+  const live = $('.hv-live', root);
+  const results = ['Access decision logged', 'Invoices processed', 'Cited reply sent'];
+  let scenario = 0, stage = 0, timer;
+  $('.hv-tabs', root).hidden = action.hidden = false;
 
-  const swap = (node, txt) => {
-    if (node.textContent === txt) return;
-    node.classList.add('hv-swap');
-    setTimeout(() => { node.textContent = txt; node.classList.remove('hv-swap'); }, 300);
-  };
-  function select(i) {
-    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; t.style.setProperty('--prog', 0); });
+  function state(label, button, mode) {
+    live.textContent = label;
+    action.textContent = button;
+    action.dataset.mode = mode;
   }
-  function setLive(cls, txt) { live.className = 'hv-live' + (cls ? ' ' + cls : ''); live.textContent = txt; }
-  function render(i, complete) {
-    const s = S[i];
-    swap(title, 'Agent run · ' + s.title); swap(metric, s.metric); swap(score, s.score); swap(guard, s.guard);
-    bars.forEach((b, k) => b.style.setProperty('--h', s.bars[k] + '%'));
-    list.textContent = '';
-    s.steps.forEach(([k, d]) => {
-      const li = el('li', complete ? 'done' : 'pending');
-      li.append(el('span', null, k), el('em', null, complete ? d : ''));
-      li.dataset.text = d;
-      list.append(li);
+
+  function advance() {
+    clearTimeout(timer);
+    const rows = [...list.children];
+    rows.forEach((row, i) => {
+      row.className = i < stage ? 'done' : i > stage ? 'pending' : stage === 3 ? 'wait' : 'run';
     });
-    if (complete) setLive('done', 'Completed');
-  }
-
-  if (REDUCE_MOTION) {
-    tabs.forEach((t, i) => t.addEventListener('click', () => { select(i); render(i, true); }));
-    return;
-  }
-
-  const waitVisible = async () => { while (!visible || document.hidden) await sleep(250); };
-  async function type(em, text, my) {
-    for (let c = 1; c <= text.length; c++) { if (my !== token) return; em.textContent = text.slice(0, c); await sleep(22); }
-  }
-  async function run(i) {
-    const my = ++token;
-    select(i); render(i, false); setLive('', 'Running');
-    const items = $$('li', list), tab = tabs[i];
-    const prog = n => tab.style.setProperty('--prog', (n / items.length).toFixed(3));
-    await sleep(500);
-    for (let n = 0; n < items.length; n++) {
-      await waitVisible(); if (my !== token) return;
-      const li = items[n], em = $('em', li);
-      if (li.firstChild.textContent === 'Approve') {
-        li.className = 'wait'; em.textContent = li.dataset.text; setLive('wait', 'Your approval');
-        const btn = el('button', 'hv-approve', 'Approve');
-        btn.type = 'button';
-        btn.setAttribute('aria-label', 'Approve this agent action');
-        em.append(btn);
-        root.classList.add('awaiting');
-        let clicked = false;
-        btn.addEventListener('click', e => { e.stopPropagation(); clicked = true; }, { once: true });
-        while (!clicked && my === token) await sleep(120);
-        root.classList.remove('awaiting');
-        if (my !== token) return;
-        btn.disabled = true;
-        btn.classList.add('pressed'); btn.textContent = 'Approved';
-        await sleep(600); if (my !== token) return;
-        setLive('', 'Running');
-      } else {
-        li.className = 'run';
-        await type(em, li.dataset.text, my); if (my !== token) return;
-        await sleep(260); if (my !== token) return;
-      }
-      li.className = 'done'; prog(n + 1);
+    tabs[scenario].style.setProperty('--prog', stage / rows.length);
+    if (stage === rows.length) {
+      state(results[scenario], 'Replay', 'replay');
+    } else if (stage === 3) {
+      state('Awaiting approval', 'Approve demo', 'approve');
+    } else {
+      state('Running', 'Pause', 'pause');
+      timer = setTimeout(() => { stage++; advance(); }, 1050);
     }
-    setLive('done', 'Completed');
-    await sleep(2600); await waitVisible();
-    if (my === token) run((i + 1) % S.length);
   }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => run(i));
-    t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; tabs[n].focus(); run(n); }
+
+  function start(index) {
+    scenario = index;
+    stage = REDUCE_MOTION ? 3 : 0;
+    tabs.forEach((tab, i) => {
+      tab.tabIndex = i === index ? 0 : -1;
+      tab.setAttribute('aria-selected', String(i === index));
+    });
+    $('#scenario').setAttribute('aria-labelledby', tabs[index].id);
+    const example = S[index];
+    $('.hv-guard', root).textContent = example.guard;
+    list.textContent = '';
+    for (const [name, description] of example.steps) {
+      const row = el('li');
+      row.append(el('span', null, name), el('em', null, description));
+      list.append(row);
+    }
+    advance();
+  }
+
+  action.addEventListener('click', () => {
+    switch (action.dataset.mode) {
+      case 'pause':
+        clearTimeout(timer);
+        $('.run', list).className = 'paused';
+        state('Paused', 'Resume', 'resume');
+        break;
+      case 'resume': advance(); break;
+      case 'approve': stage = REDUCE_MOTION ? 5 : 4; advance(); break;
+      case 'replay': start(scenario); break;
+    }
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => start(i));
+    tab.addEventListener('keydown', e => {
+      const next = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length,
+        Home:0, End:tabs.length-1}[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      tabs[next].focus();
+      start(next);
     });
   });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
-  run(0);
+  start(0);
 })();
+
+const copyMail = $('.copy-mail');
+if (navigator.clipboard && window.isSecureContext) {
+  copyMail.hidden = false;
+  copyMail.addEventListener('click', async () => {
+    const email = $('.contact-cards .cc-val').textContent;
+    try {
+      await navigator.clipboard.writeText(email);
+      $('#copied').textContent = 'Email copied';
+    } catch {
+      $('#copied').textContent = email;
+    }
+  });
+}
 
 /* ---------- night to day: scroll-driven dawn over the About section ---------- */
 (function dawn() {

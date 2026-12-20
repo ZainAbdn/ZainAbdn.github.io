@@ -7,13 +7,22 @@
   <meta name="theme-color" content="#0a1a2f">
   <meta property="og:title" content="Zain Abedeen — Forward Deployed Engineer">
   <meta property="og:description" content="Intelligent systems, deployed securely inside your business: ML, agentic AI and automation behind real security controls.">
-  <meta property="og:image" content="https://zainabedeen.dev/assets/zain.png">
+  <link rel="canonical" href="https://zainabedeen.dev/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:url" content="https://zainabedeen.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://zainabedeen.dev/assets/social.png">
+  <meta property="og:image:alt" content="Zain Abedeen, Forward Deployed Engineer in London">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Zain Abedeen", "url": "https://zainabedeen.dev/", "jobTitle": "Forward Deployed Engineer", "sameAs": ["https://github.com/ZainAbdn", "https://www.linkedin.com/in/zainabedeen/"], "image": "https://zainabedeen.dev/assets/zain.webp", "alumniOf": ["University of Surrey", "Lahore University of Management Sciences"]}</script>
   <title>Zain Abedeen — Forward Deployed Engineer · AI, Security &amp; Automation</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <noscript><style>.reveal{opacity:1;transform:none}.menu-toggle{display:none}.mobile-menu{display:none}</style></noscript>
 </head>
 <body>
 
@@ -27,9 +36,9 @@
       </a>
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
+          <li><a href="#work" class="nav-link" data-section="work">Work</a></li>
           <li><a href="#help" class="nav-link" data-section="help">How I help</a></li>
           <li><a href="#approach" class="nav-link" data-section="approach">Approach</a></li>
-          <li><a href="#work" class="nav-link" data-section="work">Work</a></li>
           <li><a href="#about" class="nav-link" data-section="about">About</a></li>
           <li><a href="#contact" class="nav-btn">Contact</a></li>
         </ul>
@@ -42,9 +51,9 @@
 
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <ul>
+      <li><a href="#work">Work</a></li>
       <li><a href="#help">How I help</a></li>
       <li><a href="#approach">Approach</a></li>
-      <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -54,61 +63,37 @@
 
     <!-- HERO -->
     <section class="hero" id="top">
-      <canvas class="grad-canvas" id="hero-shader" aria-hidden="true" data-parallax="0.35"></canvas>
+      <canvas class="grad-canvas" id="hero-shader" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
-        <div class="hero-copy" data-parallax="-0.08" data-fadeout>
+        <div class="hero-copy">
           <p class="hero-badge" data-fade><i></i>Forward Deployed Engineer · London</p>
-          <h1 class="hero-title" data-fade>Intelligent systems, deployed <em>securely</em> inside your business.</h1>
-          <p class="hero-lead" data-fade>I embed with your team to build machine learning, agentic AI and automation that run in production, behind the identity, logging and governance controls your business already depends on.</p>
+          <h1 class="hero-title" data-fade>I build AI systems that teams can <em>trust in production.</em></h1>
+          <p class="hero-lead" data-fade>I’m Zain Abedeen. I work alongside teams to automate manual tasks, connect their data and put people in control of sensitive decisions.</p>
           <div class="hero-ctas" data-fade>
-            <a href="mailto:zain.abedeen@hotmail.com?subject=Intro%20call" class="btn btn-light">Book an intro call</a>
-            <a href="#help" class="btn btn-ghost">See how I can help <span aria-hidden="true">↓</span></a>
+            <a href="#work" class="btn btn-light">Explore my work</a>
+            <a class="btn btn-ghost" href="assets/Zain-Abedeen-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
           </div>
-          <ul class="hero-proof" data-fade aria-label="Credentials">
-            <li><b>MSc</b> Cyber Security, Distinction</li>
-            <li><b>AI · ML</b> agents, models, automation</li>
-            <li><b>Secure</b> ISO 27001 · NIST RMF</li>
-          </ul>
+          <p class="hero-proof" data-fade>MSc Cyber Security with Distinction · University of Surrey</p>
         </div>
 
-        <div class="hero-visual" data-fade data-demo role="group" aria-label="Illustrative AI agent demo">
-          <div class="hv-layer hv-back" data-parallax="0.12">
-            <div class="hv-card hv-eval">
-              <p class="hv-k">Model evaluation</p>
-              <div class="hv-bars"><i style="--h:46%"></i><i style="--h:58%"></i><i style="--h:63%"></i><i style="--h:71%"></i><i style="--h:78%"></i><i style="--h:86%"></i><i style="--h:91%"></i></div>
-              <p class="hv-foot"><span class="hv-metric">Flag precision</span><b class="hv-score">0.91</b></p>
+        <div id="demo" class="hero-visual" data-fade data-demo role="group" aria-label="Interactive workflow demo">
+          <div class="hv-card hv-agent">
+            <header class="hv-head"><span class="hv-title">Interactive demo</span><span class="hv-live" role="status">Example</span></header>
+            <div class="hv-tabs" role="tablist" aria-label="Demo scenarios" hidden>
+              <button role="tab" id="access" aria-controls="scenario" aria-selected="true">Access review</button>
+              <button role="tab" id="invoice" aria-controls="scenario" aria-selected="false" tabindex="-1">Invoice triage</button>
+              <button role="tab" id="policy" aria-controls="scenario" aria-selected="false" tabindex="-1">Policy Q&amp;A</button>
             </div>
-          </div>
-          <div class="hv-layer hv-main" data-parallax="0.04">
-            <div class="hv-card hv-agent">
-              <header class="hv-head">
-                <span class="hv-dot"></span><span class="hv-title">Agent run · access review</span>
-                <span class="hv-live">Running</span>
-              </header>
+            <div role="tabpanel" id="scenario" aria-labelledby="access">
               <ol class="hv-steps">
-                <li class="done"><span>Plan</span><em>Scope: dormant privileged accounts</em></li>
-                <li class="done"><span>Retrieve</span><em>Identity provider · 1,204 accounts</em></li>
-                <li class="done"><span>Reason</span><em>37 flagged, with evidence</em></li>
-                <li class="wait"><span>Approve</span><em>Human sign-off required</em></li>
-                <li><span>Act</span><em>Revoke + write audit log</em></li>
+                <li class="done"><span>Plan</span><em>Find dormant privileged accounts</em></li>
+                <li class="done"><span>Review</span><em>Check last sign-in dates</em></li>
+                <li class="wait"><span>Approve</span><em>Request sign-off before revoking access</em></li>
               </ol>
-              <div class="hv-bottom">
-                <div class="hv-tabs" role="tablist" aria-label="Demo scenarios">
-                  <button type="button" role="tab" aria-selected="true">Access review</button>
-                  <button type="button" role="tab" aria-selected="false" tabindex="-1">Invoice triage</button>
-                  <button type="button" role="tab" aria-selected="false" tabindex="-1">Policy Q&amp;A</button>
-                </div>
-                <p class="hv-note">Illustrative</p>
-              </div>
+              <p class="hv-guard">Least privilege · Audit trail</p>
             </div>
+            <div class="demo-bar"><p>Simulation · Sample data</p><button id="demo-action" hidden>Pause</button></div>
           </div>
-          <div class="hv-layer hv-front" data-parallax="-0.1">
-            <div class="hv-chip">
-              <svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-              <span><b>Inside the guardrails</b><span class="hv-guard">Least privilege · PII redaction · audit trail</span></span>
-            </div>
-          </div>
-          <span class="hv-ring" data-parallax="0.2"></span>
         </div>
       </div>
       <a href="#clients" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
@@ -119,9 +104,46 @@
       <div class="wrap clients-head">
         <p class="label" id="clients-title">Companies I’ve worked with</p>
       </div>
-      <div class="marquee" data-marquee>
+      <div class="marquee static">
         <ul class="marquee-track"><li class="logo logo-1">KPMG</li><li class="logo logo-2">Red Sea Global</li><li class="logo logo-3">Clearwater Securities</li><li class="logo logo-4">MissionCare</li><li class="logo logo-5">EFI Global</li></ul>
-        <ul class="marquee-track" aria-hidden="true"><li class="logo logo-1">KPMG</li><li class="logo logo-2">Red Sea Global</li><li class="logo logo-3">Clearwater Securities</li><li class="logo logo-4">MissionCare</li><li class="logo logo-5">EFI Global</li></ul>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="work">
+      <div class="wrap">
+        <header class="section-head reveal"><p class="label">Selected work</p>
+          <h2 class="h2">Projects and <em>field notes</em></h2></header>
+        <div class="projects">
+          <a class="project" href="prodockit.html">
+            <div class="project-art" aria-hidden="true"><span class="code">\cite{<b>source</b>}</span><small>Reference found ✓</small></div>
+            <div class="project-body"><span class="eyebrow">Developer tools</span>
+              <h3>Prodockit for VS Code</h3><p>I built an editor extension that helps authors insert citations, check references and preview coursework reports.</p>
+              <span class="project-link">VS Code · Markdown <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="project" href="retention.html">
+            <div class="project-art" aria-hidden="true"><span class="milestones">30 <i>→</i> 60 <i>→</i> 90</span><small>Days since hire</small></div>
+            <div class="project-body"><span class="eyebrow">Workforce analytics</span>
+              <h3>Where retention changes</h3><p>I compared 30, 60 and 90-day retention across offices to examine how engagement and tenure varied together.</p>
+              <span class="project-link">Python · Regression <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="project" href="reporting.html">
+            <div class="project-art" aria-hidden="true"><span class="weeks"><i style="grid-column:1/4"></i><i style="grid-column:3/7"></i><i style="grid-column:5/8"></i></span><small>Weekly action register</small></div>
+            <div class="project-body"><span class="eyebrow">Workflow automation</span>
+              <h3>A weekly reporting system</h3><p>I connected a project tracker, a searchable correspondence register and a rolling four-week summary.</p>
+              <span class="project-link">Excel · VBA <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="project" href="approvals.html">
+            <div class="project-art" aria-hidden="true"><span class="decision">Review <i>→</i> <b>Approve</b> <i>→</i> Act</span><small>Simulated workflow</small></div>
+            <div class="project-body"><span class="eyebrow">Interactive demo</span>
+              <h3>Human approval for AI actions</h3><p>Try three workflows that stop for a decision before changing access, posting an invoice or sending a reply.</p>
+              <span class="project-link">JavaScript · Accessible UI <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+        <a class="all-work" href="projects.html">All projects and sample reports →</a>
       </div>
     </section>
 
@@ -168,155 +190,96 @@
           </figcaption>
         </figure>
 
-        <div class="svc-grid">
-          <article class="svc-card svc-feature reveal">
-            <header class="svc-top"><span class="ico ico-lg ico-light" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span><span class="svc-tag svc-super">Force multiplier</span></header>
-            <h3>AI &amp; intelligent systems</h3>
-            <p>Machine learning models, LLM applications and agentic AI deployed into production: retrieval over your own data, tool-using agents with human approval steps, and evaluation so you know it works before it touches real users.</p>
-            <ul class="svc-list">
-              <li>Agentic workflows with guardrails and audit trails</li>
-              <li>Retrieval (RAG) over internal documents and data</li>
-              <li>Predictive models in Python and scikit-learn</li>
-              <li>Evaluation, monitoring and safe rollout</li>
-            </ul>
-            <ul class="chips chips-dark"><li>Python</li><li>scikit-learn</li><li>LLMs</li><li>RAG</li><li>Agents</li><li>Evaluation</li></ul>
-          </article>
-          <article class="svc-card reveal">
-            <header class="svc-top"><span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="svc-tag svc-deep">The wall</span></header>
-            <h3>Security engineering</h3>
-            <p>DevSecOps, cloud identity and access reviews, logging, control mapping and audit-ready evidence aligned to ISO 27001, SOC 2, NIST RMF and CIS Controls.</p>
-            <ul class="chips"><li>ISO 27001</li><li>NIST RMF</li><li>IAM</li><li>DevSecOps</li></ul>
-          </article>
-          <article class="svc-card reveal" style="--d:.06s">
-            <header class="svc-top"><span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7.5M15.5 16.5v-7M20 16.5V4.5"/></svg></span><span class="svc-tag svc-broad">Essential</span></header>
-            <h3>Data &amp; analytics</h3>
-            <p>Python and SQL pipelines, data modelling, KPI design and leadership dashboards that turn messy operational data into decisions, and into training data for models.</p>
-            <ul class="chips"><li>Python</li><li>SQL</li><li>Power BI</li><li>KPIs</li></ul>
-          </article>
-          <article class="svc-card reveal">
-            <header class="svc-top"><span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5v4"/></svg></span><span class="svc-tag svc-broad">Essential</span></header>
-            <h3>Integration &amp; automation</h3>
-            <p>REST API integrations, Power Automate and Microsoft 365 workflows, and AWS deployments with CloudFormation, connecting the systems a customer already runs.</p>
-            <ul class="chips"><li>REST APIs</li><li>Power Automate</li><li>AWS</li><li>M365</li></ul>
-          </article>
-          <article class="svc-card reveal" style="--d:.06s">
-            <header class="svc-top"><span class="ico ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5 19.5v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="svc-tag svc-broad">Essential</span></header>
-            <h3>Customer-facing delivery</h3>
-            <p>Discovery workshops, translating business goals into technical scope, and explaining risk and trade-offs to senior leadership.</p>
-            <ul class="chips"><li>Discovery</li><li>Scoping</li><li>Exec reporting</li></ul>
-          </article>
-        </div>
+        <details class="capabilities">
+          <summary>Explore my engineering capabilities</summary>
+          <dl>
+            <dt>AI engineering</dt><dd>Evaluate model behaviour, ground answers in source documents and design approval steps for sensitive actions.</dd>
+            <dt>Security</dt><dd>Review identities and permissions, map controls and collect evidence for audits.</dd>
+            <dt>Data engineering</dt><dd>Build repeatable data pipelines and agree on definitions before publishing a dashboard.</dd>
+            <dt>Automation</dt><dd>Connect APIs and business applications, with a path for exceptions that need human judgement.</dd>
+            <dt>Delivery</dt><dd>Run discovery workshops, test with users and hand over runbooks to the people operating the system.</dd>
+          </dl>
+        </details>
       </div>
     </section>
 
-
     <section class="band approach" id="approach">
-      <canvas class="grad-canvas" id="approach-shader" aria-hidden="true"></canvas>
       <div class="wrap">
         <header class="section-head reveal">
           <p class="label label-light">Approach</p>
-          <h2 class="h2">Forward deployed: close to the problem, accountable for the outcome.</h2>
-          <p class="band-lead">I don’t work from a ticket queue. I sit with the people who own the problem, build in their environment, and stay until the system is running and trusted.</p>
+          <h2 class="h2">How I take a project into production</h2>
         </header>
         <div class="flow">
           <ol class="flow-steps">
             <li class="flow-node reveal">
               <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></span>
-              <p class="flow-stage">Discovery</p>
-              <h3>Embed &amp; discover</h3>
-              <p>Work alongside operators and leadership to map the workflow, the data and the risk, and agree what “done” means in business terms.</p>
+              <p class="flow-stage">Discover</p><h3>Agree on the problem</h3><p>I map the current workflow with the people doing the work and agree how to measure success.</p><strong class="output">Project brief</strong>
             </li>
             <li class="flow-arrow" aria-hidden="true"><span class="flow-line"><i></i></span></li>
             <li class="flow-node reveal">
               <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></span>
-              <p class="flow-stage">Build</p>
-              <h3>Prototype fast</h3>
-              <p>Turn the first conversation into a working proof within days, using Python, SQL, APIs or Power Platform, so feedback comes from something real.</p>
+              <p class="flow-stage">Build</p><h3>Test the riskiest step</h3><p>I prototype a single workflow with representative data and ask users to try the difficult cases.</p><strong class="output">Working prototype</strong>
             </li>
             <li class="flow-arrow" aria-hidden="true"><span class="flow-line"><i></i></span></li>
             <li class="flow-node reveal">
               <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-              <p class="flow-stage">Production</p>
-              <h3>Ship securely</h3>
-              <p>Harden it for production: least-privilege access, logging, controlled change and evidence that maps to ISO&nbsp;27001 and NIST&nbsp;RMF.</p>
+              <p class="flow-stage">Deploy</p><h3>Release with controls</h3><p>I test permissions, logging and recovery before rolling out the system.</p><strong class="output">Production release</strong>
             </li>
             <li class="flow-arrow" aria-hidden="true"><span class="flow-line"><i></i></span></li>
             <li class="flow-node reveal">
               <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4.5v4h-4"/><path d="M12 8v4l2.5 2"/></svg></span>
-              <p class="flow-stage">Adoption</p>
-              <h3>Operate &amp; hand over</h3>
-              <p>Measure the impact, train the team, document the run-book, and feed what I learned back into the product and roadmap.</p>
+              <p class="flow-stage">Operate</p><h3>Prepare the handover</h3><p>I review results with the team, document exceptions and train the people who will operate the system.</p><strong class="output">Runbook and training</strong>
             </li>
           </ol>
-          <div class="flow-return reveal" aria-hidden="true">
-            <span class="flow-return-path"><i></i></span>
-            <span class="flow-return-label">Feedback loop · what I learn in the field shapes the next iteration</span>
-          </div>
+
         </div>
       </div>
     </section>
 
 
-    <!-- WORK -->
-    <section class="section section-tint" id="work">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="label">Selected work</p>
-          <h2 class="h2">From field problem to working output.</h2>
-          <p class="muted">Sample engagements written the way a forward deployed engineer works: start from the customer’s problem, build in their environment, and leave them with something they can run and trust.</p>
-        </header>
-        <div id="work-list" class="work-list">
-          <noscript><p>Samples need JavaScript to display. Open them directly: <a href="samples/compliance-evidence-pack.html">compliance evidence report</a>, <a href="samples/cloud-security-review.html">cloud review</a>, <a href="samples/security-metrics-dashboard.html">security dashboard</a>.</p></noscript>
-        </div>
-      </div>
-    </section>
-
-
+    <section class="section" id="skills"><div class="wrap">
+      <p class="label">Technical expertise</p><h2 class="h2">Tools I use</h2>
+      <dl class="skills"><div><dt>Programming</dt><dd>Python, SQL, JavaScript, VBA</dd></div><div><dt>Machine learning</dt><dd>scikit-learn, LLMs, retrieval and evaluation</dd></div><div><dt>Cloud and identity</dt><dd>AWS, CloudFormation, Microsoft Entra ID</dd></div><div><dt>Security frameworks</dt><dd>ISO 27001, SOC 2, NIST RMF</dd></div><div><dt>Analytics</dt><dd>pandas, Power BI, Tableau, Power Query</dd></div><div><dt>Integration</dt><dd>REST APIs, Power Automate, Power Apps</dd></div></dl>
+    </div></section>
     <!-- ABOUT -->
     <section class="about" id="about">
-      <canvas class="grad-canvas" id="about-shader" aria-hidden="true"></canvas>
       <div class="about-dawn" aria-hidden="true"><span class="dawn-sky"></span><span class="dawn-horizon"></span></div>
-      <p class="about-ghost" aria-hidden="true" data-parallax="-0.25">Zain Abedeen</p>
+      <p class="about-ghost" aria-hidden="true">Zain Abedeen</p>
       <div class="wrap about-grid">
-        <figure class="about-photo" data-parallax="0.08">
+        <figure class="about-photo">
           <span class="about-sun" aria-hidden="true"></span>
-          <span class="about-halo" aria-hidden="true" data-parallax="-0.1"></span>
+          <span class="about-halo" aria-hidden="true"></span>
           <img src="assets/zain.webp" alt="Portrait of Zain Abedeen" width="900" height="900" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/zain.png'">
         </figure>
         <div class="about-copy reveal">
           <p class="label label-light">About me</p>
           <h2 class="h2">Zain Abedeen</h2>
           <p class="about-role">Forward Deployed Engineer · London</p>
-          <p>I’m an engineer who works best close to the problem. My background spans data science, client-facing consulting and DevSecOps, so I’m as comfortable in a workshop with leadership as I am in a Python notebook, an AWS account or a Microsoft&nbsp;365 tenant. I hold an MSc in Cyber Security from the University of Surrey.</p>
-          <p>I’ve worked with teams at KPMG, Red Sea Global, Clearwater Securities, MissionCare and EFI Global, helping them automate reporting, tighten identity and access, and turn operational data into decisions.</p>
-          <h3 class="about-sub">What I’ve worked on</h3>
+          <p>I started by helping teams make sense of their data and automate recurring reports. The more systems I connected, the more I cared about who could access the data and how a team could trace a decision.</p>
+          <p>That’s what drew me to cybersecurity. Today I work across software, analytics and cloud infrastructure, from the first workshop to the production handover.</p>
+          <h3 class="about-sub">Education</h3>
           <ul class="about-projects">
-            <li>Compliance evidence and audit readiness mapped to ISO&nbsp;27001, SOC&nbsp;2 and NIST&nbsp;RMF</li>
-            <li>Cloud and Microsoft&nbsp;365 identity, access and logging reviews</li>
-            <li>Power Platform and API automation that replaced manual reporting</li>
-            <li>Data pipelines and leadership dashboards in Python, SQL and Power&nbsp;BI</li>
-            <li>AWS deployments with CloudFormation and controlled change</li>
+            <li>MSc Cyber Security with Distinction<br>University of Surrey</li>
+            <li>BSc Management Science, minor in Computer Science<br>Lahore University of Management Sciences</li>
           </ul>
-          <h3 class="about-sub">Companies</h3>
-          <ul class="about-cos"><li>KPMG</li><li>Red Sea Global</li><li>Clearwater Securities</li><li>MissionCare</li><li>EFI Global</li></ul>
+          <a class="btn btn-ghost" href="assets/Zain-Abedeen-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="contact" id="contact">
-      <canvas class="grad-canvas" id="contact-shader" aria-hidden="true"></canvas>
       <div class="wrap contact-inner">
         <div class="reveal">
           <p class="kicker">Contact</p>
-          <h2 class="contact-title">Need someone who can sit with your customer and ship?</h2>
+          <h2 class="contact-title">Let’s work together.</h2>
           <p class="contact-lead">Open to Forward Deployed Engineer, Solutions Engineer and DevSecOps roles in London, hybrid or remote, especially where security and data meet.</p>
-          <div class="contact-ctas"><a href="mailto:zain.abedeen@hotmail.com" class="btn btn-light">Start a conversation</a><span class="avail"><i></i>Available for new roles</span></div>
+          <div class="contact-ctas"><a href="mailto:zain.abedeen@hotmail.com" class="btn btn-light">Get in touch</a><button class="copy-mail" hidden>Copy email</button><span role="status" id="copied"></span></div>
         </div>
         <ul class="contact-cards reveal">
           <li><a class="cc" href="mailto:zain.abedeen@hotmail.com"><span class="ico ico-light" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 6.5l8 6 8-6"/></svg></span><span class="cc-text"><span class="cc-label">Email</span><span class="cc-val">zain.abedeen@hotmail.com</span></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
           <li><a class="cc" href="https://linkedin.com/in/zainabedeen" target="_blank" rel="noreferrer"><span class="ico ico-light" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.4-2.5s2.1 1 2.1 2.5v3.5"/></svg></span><span class="cc-text"><span class="cc-label">LinkedIn</span><span class="cc-val">linkedin.com/in/zainabedeen</span></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
-          <li><a class="cc" href="tel:+447448270585"><span class="ico ico-light" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2C10.6 19.5 4.5 13.4 4.5 5.5a2 2 0 0 1 2-2z"/></svg></span><span class="cc-text"><span class="cc-label">Phone</span><span class="cc-val">+44 7448 270585</span></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
+          <li><a class="cc" href="https://github.com/ZainAbdn"><span class="ico ico-light" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg></span><span class="cc-text"><span class="cc-label">GitHub</span><span class="cc-val">github.com/ZainAbdn</span></span><span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
           <li><div class="cc"><span class="ico ico-light" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="cc-text"><span class="cc-label">Location</span><span class="cc-val">London, United Kingdom</span></span></div></li>
         </ul>
       </div>
@@ -331,7 +294,6 @@
     </div>
   </footer>
 
-  <script src="portfolio.js"></script>
   <script src="main.js"></script>
   <script src="system.js"></script>
 </body>
