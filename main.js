@@ -351,3 +351,48 @@ $('#year').textContent = new Date().getFullYear();
   });
   hero.addEventListener('pointerleave', () => items.forEach(([el]) => { el.style.transform = ''; }));
 })();
+
+/* ---------- scroll-built system diagram ---------- */
+(function buildSystem() {
+  const fig = $('[data-build]');
+  if (!fig || REDUCE_MOTION) return;
+  const stage = fig.parentElement;
+  const steps = $$('.sys-steps li', fig);
+  const pinMQ = matchMedia('(min-width: 1001px) and (min-height: 700px)');
+  const seg = (p, a, b) => Math.min(Math.max((p - a) / (b - a), 0), 1);
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const vars = {
+    w: [0.02, 0.24], court: [0.16, 0.3],
+    m1: [0.28, 0.38], m2: [0.34, 0.44], m3: [0.40, 0.50], m4: [0.46, 0.56],
+    link: [0.56, 0.66], hub: [0.62, 0.70],
+    gate: [0.72, 0.78], ai: [0.78, 0.9], orb: [0.82, 0.94], cap: [0.92, 0.98],
+  };
+  const stepRanges = [[0.02, 0.3], [0.28, 0.56], [0.56, 0.72], [0.72, 0.94]];
+  fig.setAttribute('data-building', '');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = innerHeight;
+    stage.classList.toggle('pin', pinMQ.matches);
+    let p;
+    if (pinMQ.matches) {
+      const r = stage.getBoundingClientRect();
+      p = (vh * 0.45 - r.top) / (r.height - vh * 0.55);
+    } else {
+      const r = fig.getBoundingClientRect();
+      p = (vh * 0.9 - r.top) / (r.height * 0.9);
+    }
+    p = Math.min(Math.max(p, 0), 1);
+    for (const k in vars) fig.style.setProperty('--' + k, ease(seg(p, ...vars[k])).toFixed(3));
+    steps.forEach((li, i) => {
+      const s = seg(p, ...stepRanges[i]);
+      li.style.setProperty('--sp', s.toFixed(3));
+      li.classList.toggle('on', s > 0);
+    });
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  pinMQ.addEventListener('change', req);
+  update();
+})();

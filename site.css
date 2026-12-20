@@ -582,3 +582,58 @@ a.cc:hover .cc-go { color: var(--brass-soft); transform: translate(2px, -2px); }
   .sys-mods { padding-top: 16px; }
   .sys-hub { position: relative; left: auto; top: auto; transform: none; order: -1; margin: 4px auto 6px; }
 }
+
+/* ---------- scroll-built system: wall draws, parts drop in, links connect, AI powers on ---------- */
+.system { --w: 1; --court: 1; --m1: 1; --m2: 1; --m3: 1; --m4: 1; --link: 1; --hub: 1; --gate: 1; --ai: 1; --orb: 1; --cap: 1; }
+.sys-wall { background: none; box-shadow: none; }
+.sys-wall::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 20px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cg fill='none' stroke='%23c9ad7f' stroke-opacity='.45'%3E%3Cpath d='M0 .5h32M0 8.5h32M.5 0v8M16.5 8v8'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #4a3c26, #2e2618);
+  box-shadow: inset 0 0 0 1px rgba(201, 173, 127, .5);
+  -webkit-mask-image: conic-gradient(from -90deg, #000 calc(var(--w) * 360deg), transparent 0);
+  mask-image: conic-gradient(from -90deg, #000 calc(var(--w) * 360deg), transparent 0);
+}
+.sys-wall::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 20px; pointer-events: none; box-shadow: 0 0 60px -10px rgba(201, 173, 127, .3); opacity: var(--court); }
+.sys-wall-head, .sys-mods { z-index: 1; }
+.sys-wall-head > * { opacity: var(--court); transform: translateY(calc((1 - var(--court)) * 8px)); }
+.sys-mods > .sys-mod:nth-child(1) { --m: var(--m1); }
+.sys-mods > .sys-mod:nth-child(2) { --m: var(--m2); }
+.sys-mods > .sys-mod:nth-child(3) { --m: var(--m3); }
+.sys-mods > .sys-mod:nth-child(4) { --m: var(--m4); }
+.sys-mod { opacity: var(--m); transform: translateY(calc((1 - var(--m)) * -36px)) scale(calc(.92 + .08 * var(--m))); }
+.sys-mod:hover { transform: translateY(-3px); }
+.sys-mods::before { transform: scaleX(var(--link)); }
+.sys-mods::after { transform: scaleY(var(--link)); transform-origin: top; }
+.sys-hub { transform: translate(-50%, -50%) scale(var(--hub)); opacity: min(1, calc(var(--hub) * 2)); }
+.sys-gate { opacity: var(--gate); transform: translate(-50%, -50%) scale(calc(.6 + .4 * var(--gate))); }
+.sys-beam-line { transform: scaleX(var(--ai)); transform-origin: left; }
+.sys-beam-line i { opacity: var(--ai); }
+.sys-orb { filter: saturate(calc(.15 + .85 * var(--orb))) brightness(calc(.75 + .25 * var(--orb))); transform: scale(calc(.92 + .08 * var(--orb))); }
+.sys-orb::before { opacity: var(--orb); }
+.sys-ai-tag { opacity: calc(.35 + .65 * var(--orb)); }
+.sys-cap { opacity: var(--cap); }
+
+.sys-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 30px; counter-reset: st; }
+.sys-steps li { position: relative; display: flex; align-items: center; gap: 10px; padding-top: 14px; font-size: 0.8rem; color: var(--on-navy-muted); transition: color .4s; }
+.sys-steps li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: rgba(238, 240, 242, .12); }
+.sys-steps li::after { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: calc(var(--sp, 0) * 100%); border-radius: 2px; background: var(--brass-soft); }
+.sys-steps b { display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; font-size: 0.7rem; border: 1px solid rgba(238, 240, 242, .25); transition: background .4s, color .4s, border-color .4s; }
+.sys-steps li.on { color: var(--on-navy); }
+.sys-steps li.on b { background: var(--brass-soft); border-color: var(--brass-soft); color: var(--navy); }
+.system:not([data-building]) .sys-steps { display: none; }
+
+@media (min-width: 1001px) and (min-height: 700px) {
+  .sys-stage.pin { height: 240vh; margin: 56px 0 28px; }
+  .sys-stage.pin .system { position: sticky; top: max(80px, calc(50vh - 360px)); margin: 0; }
+}
+@media (max-width: 1000px) {
+  .sys-beam-line { transform: scaleY(var(--ai)); transform-origin: top; }
+  .sys-gate { transform: translate(-50%, -50%) scale(calc(.6 + .4 * var(--gate))); }
+  .sys-steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .sys-hub { transform: scale(var(--hub)); }
+  .sys-steps { display: none !important; }
+}
