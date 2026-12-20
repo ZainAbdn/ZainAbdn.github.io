@@ -337,3 +337,17 @@ $('#year').textContent = new Date().getFullYear();
     if (visible) raf = requestAnimationFrame(step);
   }
 })();
+
+/* ---------- hero visual: pointer depth (inner cards, so scroll parallax stays on the layer) ---------- */
+(function pointerDepth() {
+  const vis = $('.hero-visual');
+  if (!vis || REDUCE_MOTION || !matchMedia('(pointer: fine)').matches) return;
+  const items = [['.hv-eval', 10], ['.hv-agent', 18], ['.hv-chip', 30]].map(([s, d]) => [$(s, vis), d]).filter(([e]) => e);
+  const hero = $('.hero');
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    items.forEach(([el, d]) => { el.style.transform = `translate3d(${(-x * d).toFixed(1)}px, ${(-y * d).toFixed(1)}px, 0) rotateY(${(x * 4).toFixed(2)}deg) rotateX(${(-y * 4).toFixed(2)}deg)`; });
+  });
+  hero.addEventListener('pointerleave', () => items.forEach(([el]) => { el.style.transform = ''; }));
+})();
