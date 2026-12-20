@@ -1,5 +1,5 @@
 /* ============================================================
-   Selected Samples - fictional portfolio data
+   Selected Samples - sample portfolio data
    ------------------------------------------------------------
    These are generic sample projects, not real client engagements.
    Each item links to a standalone static HTML sample under /samples.
@@ -13,7 +13,7 @@ const CASE_STUDIES = [
     sampleUrl: "samples/compliance-evidence-pack.html",
     tags: ["ISO 27001", "SOC 2", "Evidence", "Controls", "Audit readiness", "Reporting"],
     scenario:
-      "A fictional software business requires a leadership-ready view of control ownership, evidence quality, review cadence, and audit readiness before external assessment.",
+      "A software business requires a leadership-ready view of control ownership, evidence quality, review cadence, and audit readiness before external assessment.",
     approach:
       "Embedded with control owners to build a live control register: accountable owners, evidence health, review timelines and exceptions, rolled up into decision-focused audit commentary for leadership.",
     whatItShows:
@@ -32,7 +32,7 @@ const CASE_STUDIES = [
     sampleUrl: "samples/cloud-security-review.html",
     tags: ["AWS IAM", "Microsoft 365", "MFA", "Power Automate", "Logging", "Least privilege"],
     scenario:
-      "A fictional operations function needs an executive review of cloud security posture, identity controls, logging assurance, and automation priorities across AWS and Microsoft 365.",
+      "An operations function needs an executive review of cloud security posture, identity controls, logging assurance, and automation priorities across AWS and Microsoft 365.",
     approach:
       "Reviewed identity, logging and workflow configuration in the customer's own AWS and Microsoft 365 tenants, risk-ranked the findings, and shipped approval automation as an immediate win alongside a longer-term remediation plan.",
     whatItShows:
@@ -51,7 +51,7 @@ const CASE_STUDIES = [
     sampleUrl: "samples/security-metrics-dashboard.html",
     tags: ["Dashboards", "Incidents", "SLA", "Vulnerabilities", "Automation", "Power BI thinking"],
     scenario:
-      "A fictional leadership team needs a concise operating dashboard that explains incident trends, vulnerability aging, remediation performance, automation impact, and policy exceptions.",
+      "A leadership team needs a concise operating dashboard that explains incident trends, vulnerability aging, remediation performance, automation impact, and policy exceptions.",
     approach:
       "Connected raw incident, vulnerability and SLA data into a single model and built an executive dashboard with KPIs, trends and risk narratives that refreshes into a monthly operating picture.",
     whatItShows:

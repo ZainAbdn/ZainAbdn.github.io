@@ -4,7 +4,7 @@ Forward Deployed Engineer portfolio (security, data and automation) for Zain Abe
 
 ## Portfolio samples
 
-The homepage sample cards are defined in `portfolio.js`. Each card links to a generic fictional standalone HTML report, dashboard, or review pack in `samples/`.
+The homepage sample cards are defined in `portfolio.js`. Each card links to a generic sample standalone HTML report, dashboard, or review pack in `samples/`.
 
 Current samples:
 
@@ -21,7 +21,7 @@ To add a new sample:
 1. Create a new HTML page in `samples/`.
 2. Add a matching object to the `CASE_STUDIES` array in `portfolio.js`.
 3. Set `sampleUrl` to the new sample page path.
-4. Keep the language clear that the work is fictional sample material unless it is approved real portfolio work.
+4. Keep the language clear that the work is sample material unless it is approved real portfolio work.
 
 ## Local preview
 

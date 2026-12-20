@@ -276,7 +276,7 @@ $('#year').textContent = new Date().getFullYear();
 
     const media = el('div', 'case-media');
     const head = el('div', 'rep-head');
-    head.append(el('span', null, 'Deployment output'), el('span', null, 'Fictional data'));
+    head.append(el('span', null, 'Deployment output'), el('span', null, 'Sample data'));
     media.append(head, el('p', 'rep-title', cs.title));
     const table = el('table', 'rep-table');
     const thead = el('thead'), hr = el('tr');
