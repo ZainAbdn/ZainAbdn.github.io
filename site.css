@@ -675,3 +675,53 @@ a.cc:hover .cc-go { color: var(--brass-soft); transform: translate(2px, -2px); }
   .hv-main { top: 12%; }
   .hv-front { bottom: 0; }
 }
+
+/* ---------- hover to break it ---------- */
+[data-part] { cursor: pointer; outline: none; }
+[data-part]:focus-visible { box-shadow: 0 0 0 2px var(--brass-soft); border-radius: 12px; }
+.sys-hint { display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: 99px; font-size: 0.74rem; color: var(--brass-soft); border: 1px dashed rgba(201, 173, 127, .45); }
+.system[data-broken] .sys-hint { display: none; }
+.sys-cap-text { transition: color .3s; }
+.system[data-broken] .sys-cap-text { color: var(--on-navy); }
+.system[data-broken]:not([data-broken="ai"]) .sys-cap-text { color: #f0b3a8; }
+.hub-down { display: none; }
+.sys-mod, .sys-hub, .sys-wall::before, .sys-orb, .sys-beam-line { transition: opacity .35s, filter .35s, border-color .35s, background .35s, box-shadow .35s, transform .35s var(--ease); }
+
+/* an essential removed: ghost slot, others degrade, hub goes down */
+.system[data-broken="data"] [data-part="data"],
+.system[data-broken="automation"] [data-part="automation"],
+.system[data-broken="cloud"] [data-part="cloud"],
+.system[data-broken="delivery"] [data-part="delivery"] {
+  background: transparent; border: 1.5px dashed rgba(224, 122, 106, .75); transform: none;
+}
+.system[data-broken="data"] [data-part="data"] > *,
+.system[data-broken="automation"] [data-part="automation"] > *,
+.system[data-broken="cloud"] [data-part="cloud"] > *,
+.system[data-broken="delivery"] [data-part="delivery"] > * { opacity: .18; filter: blur(1px); }
+.sys-mod::after { content: "Removed"; position: absolute; right: 12px; top: 12px; padding: 2px 8px; border-radius: 99px; font-size: 0.62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #c4604f; opacity: 0; transform: scale(.8); transition: opacity .3s, transform .3s var(--ease); }
+.system[data-broken="data"] [data-part="data"]::after,
+.system[data-broken="automation"] [data-part="automation"]::after,
+.system[data-broken="cloud"] [data-part="cloud"]::after,
+.system[data-broken="delivery"] [data-part="delivery"]::after { opacity: 1; transform: none; }
+.system[data-broken]:not([data-broken="ai"]):not([data-broken="wall"]) .sys-mod:not(.is-broken) { opacity: .5; filter: grayscale(.8); border-color: rgba(224, 122, 106, .35); }
+.system[data-broken]:not([data-broken="ai"]) .sys-hub { background: radial-gradient(circle at 35% 30%, #f4b8ac, #d9705e 65%, #a84a3b); color: #fff; box-shadow: 0 0 0 6px rgba(224, 122, 106, .3), 0 0 40px rgba(224, 122, 106, .45); }
+.system[data-broken]:not([data-broken="ai"]) .hub-ok { display: none; }
+.system[data-broken]:not([data-broken="ai"]) .hub-down { display: inline; }
+.system[data-broken]:not([data-broken="ai"]) .sys-mods::before,
+.system[data-broken]:not([data-broken="ai"]) .sys-mods::after { animation-play-state: paused; filter: hue-rotate(-40deg) saturate(2); opacity: .5; }
+
+/* wall removed: everything exposed */
+.system[data-broken="wall"] .sys-wall::before { opacity: .12; filter: grayscale(1); }
+.system[data-broken="wall"] .sys-wall { box-shadow: 0 0 0 1.5px rgba(224, 122, 106, .75); }
+.system[data-broken="wall"] .sys-mod { border-color: rgba(224, 122, 106, .6); background: rgba(224, 122, 106, .08); animation: exposed 1.2s ease-in-out infinite; }
+.system[data-broken="wall"] .sys-gate { opacity: .2; }
+.system[data-broken="wall"] .sys-beam-line { filter: hue-rotate(-40deg) saturate(2.4); }
+.system[data-broken="wall"] .sys-wall-head > * { opacity: .35; }
+@keyframes exposed { 50% { box-shadow: 0 0 0 3px rgba(224, 122, 106, .18); } }
+
+/* AI removed: still works, no superpower */
+.system[data-broken="ai"] .sys-orb { filter: grayscale(1) brightness(.6); transform: scale(.9); }
+.system[data-broken="ai"] .sys-orb::before { opacity: 0; }
+.system[data-broken="ai"] .sys-beam-line { opacity: 0; }
+.system[data-broken="ai"] .sys-ai-tag { opacity: .3; }
+.system[data-broken="ai"] .sys-mod { filter: saturate(.6); }

@@ -136,7 +136,7 @@
 
         <div class="sys-stage">
         <figure class="system" data-build aria-label="System diagram: data, automation, cloud and delivery are built inside a security wall; AI sits outside as a superpower and enters through a governed gate.">
-          <div class="sys-ai" data-parallax="0.1">
+          <div class="sys-ai" data-parallax="0.1" data-part="ai" tabindex="0" aria-describedby="sys-cap">
             <div class="sys-orb"><span></span><b>AI</b></div>
             <p class="sys-ai-tag">Superpower</p>
             <p class="sys-ai-copy">ML models, LLMs and agentic workflows that amplify every component</p>
@@ -146,16 +146,16 @@
 
           <div class="sys-wall">
             <span class="sys-gate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Governed gate</span>
-            <div class="sys-wall-head">
+            <div class="sys-wall-head" data-part="wall" tabindex="0" aria-describedby="sys-cap">
               <span class="sys-shield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/></svg></span>
               <div><p class="sys-wall-title">Security wall</p><p class="sys-wall-sub">Identity · least privilege · logging · evidence</p></div>
             </div>
             <div class="sys-mods">
-              <div class="sys-mod"><span class="sys-ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><h3>Data</h3><p>The fuel: clean, governed, modelled</p></div>
-              <div class="sys-mod"><span class="sys-ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><h3>Automation</h3><p>The muscle: workflows and integrations</p></div>
-              <div class="sys-mod"><span class="sys-ico"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.7-1.2A4.6 4.6 0 0 0 7 18.5z"/></svg></span><h3>Cloud</h3><p>The foundation: infrastructure as code</p></div>
-              <div class="sys-mod"><span class="sys-ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M11 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg></span><h3>Delivery</h3><p>The bridge: discovery, adoption, handover</p></div>
-              <span class="sys-hub" aria-hidden="true">Production<br>system</span>
+              <div class="sys-mod" data-part="data" tabindex="0" aria-describedby="sys-cap"><span class="sys-ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><h3>Data</h3><p>The fuel: clean, governed, modelled</p></div>
+              <div class="sys-mod" data-part="automation" tabindex="0" aria-describedby="sys-cap"><span class="sys-ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><h3>Automation</h3><p>The muscle: workflows and integrations</p></div>
+              <div class="sys-mod" data-part="cloud" tabindex="0" aria-describedby="sys-cap"><span class="sys-ico"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.7-1.2A4.6 4.6 0 0 0 7 18.5z"/></svg></span><h3>Cloud</h3><p>The foundation: infrastructure as code</p></div>
+              <div class="sys-mod" data-part="delivery" tabindex="0" aria-describedby="sys-cap"><span class="sys-ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M11 19c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg></span><h3>Delivery</h3><p>The bridge: discovery, adoption, handover</p></div>
+              <span class="sys-hub" aria-hidden="true"><span class="hub-ok">Production<br>system</span><span class="hub-down">System<br>down</span></span>
             </div>
           </div>
           <ol class="sys-steps" aria-hidden="true">
@@ -164,7 +164,7 @@
             <li><b>3</b>Connect one system</li>
             <li><b>4</b>Power up with AI</li>
           </ol>
-          <figcaption class="sys-cap">Remove any one component and the system fails. Nothing runs outside the wall.</figcaption>
+          <figcaption class="sys-cap" id="sys-cap" aria-live="polite"><span class="sys-cap-text">Remove any one component and the system fails. Nothing runs outside the wall.</span> <span class="sys-hint">Hover or tap any part to remove it.</span></figcaption>
         </figure>
         </div>
 
