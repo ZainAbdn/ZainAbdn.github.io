@@ -8,6 +8,11 @@
 const CASE_STUDIES = [
   {
     id: "compliance-evidence-pack",
+    aiPattern: [
+      { title: "Evidence scattered", text: "Control evidence spread across teams and tools ahead of an external audit." },
+      { title: "Evidence agent", text: "Collects artefacts, maps them to ISO 27001 and SOC 2 controls, and drafts gap notes." },
+      { title: "Cited and owner-approved", text: "Read-only connectors; every mapping cites its source and a control owner signs it off." }
+    ],
     title: "Compliance evidence report",
     sampleType: "Generic sample · Cyber Security / GRC report",
     sampleUrl: "samples/compliance-evidence-pack.html",
@@ -27,6 +32,11 @@ const CASE_STUDIES = [
   },
   {
     id: "cloud-security-review",
+    aiPattern: [
+      { title: "Identity drift", text: "Over-privileged roles and inconsistent conditional access across AWS and Microsoft 365." },
+      { title: "Posture review agent", text: "Scans IAM and access policies, risk-ranks findings and drafts approval workflows." },
+      { title: "Human sign-off on change", text: "Least-privilege read role; no configuration change without approval and a logged ticket." }
+    ],
     title: "Cloud and automation review",
     sampleType: "Generic sample · Cloud Security / automation review",
     sampleUrl: "samples/cloud-security-review.html",
@@ -46,6 +56,11 @@ const CASE_STUDIES = [
   },
   {
     id: "security-metrics-dashboard",
+    aiPattern: [
+      { title: "No single view", text: "Incident, vulnerability and SLA data split across tools and reported by hand each month." },
+      { title: "Forecast + narrative model", text: "Predicts SLA breach risk and drafts the leadership summary from one data model." },
+      { title: "Explainable and monitored", text: "Aggregated, de-identified data; drivers shown for every forecast and drift monitored." }
+    ],
     title: "Security and operations dashboard",
     sampleType: "Generic sample · Data Automation / security dashboard",
     sampleUrl: "samples/security-metrics-dashboard.html",

@@ -224,6 +224,27 @@ $('#year').textContent = new Date().getFullYear();
     media.append(dash, el('p', 'rep-foot', 'Illustrative extract from the full sample.'));
 
     art.append(body, media);
+    if (cs.aiPattern) {
+      const trio = el('div', 'trio reveal');
+      const th = el('div', 'trio-head');
+      th.append(el('p', 'trio-label', 'AI deployment pattern'), el('span', 'trio-note', 'How I would extend this with AI · illustrative'));
+      const ol = el('ol', 'trio-steps');
+      const kinds = [['Problem', 'M12 8v5M12 16.5v.01M10.3 3.9L2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'],
+                     ['AI build', 'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z'],
+                     ['Guardrail', 'M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5']];
+      cs.aiPattern.forEach((st, k) => {
+        const li = el('li', 'trio-step trio-' + ['problem', 'build', 'guard'][k]);
+        li.style.setProperty('--i', k);
+        const ic = el('span', 'trio-ico');
+        ic.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${kinds[k][1]}"/></svg>`;
+        const tx = el('div', 'trio-text');
+        tx.append(el('p', 'trio-k', kinds[k][0]), el('h4', null, st.title), el('p', 'trio-d', st.text));
+        li.append(ic, tx);
+        ol.append(li);
+      });
+      trio.append(th, ol);
+      art.append(trio);
+    }
     mount.append(art);
   });
 })();
@@ -460,9 +481,18 @@ $('#year').textContent = new Date().getFullYear();
       await waitVisible(); if (my !== token) return;
       const li = items[n], em = $('em', li);
       if (li.firstChild.textContent === 'Approve') {
-        li.className = 'wait'; em.textContent = li.dataset.text; setLive('wait', 'Needs approval');
-        const btn = el('span', 'hv-approve', 'Approve'); em.append(btn);
-        await sleep(1700); if (my !== token) return;
+        li.className = 'wait'; em.textContent = li.dataset.text; setLive('wait', 'Your approval');
+        const btn = el('button', 'hv-approve', 'Approve');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Approve this agent action');
+        em.append(btn);
+        root.classList.add('awaiting');
+        let clicked = false;
+        btn.addEventListener('click', e => { e.stopPropagation(); clicked = true; }, { once: true });
+        while (!clicked && my === token) await sleep(120);
+        root.classList.remove('awaiting');
+        if (my !== token) return;
+        btn.disabled = true;
         btn.classList.add('pressed'); btn.textContent = 'Approved';
         await sleep(600); if (my !== token) return;
         setLive('', 'Running');
